@@ -2,6 +2,8 @@ node_modules/
 out/
 # Mojang's textures and sounds: extracted from YOUR OWN game, never committed or shared
 mc-assets/
+# the generated original voxel pack (tools/make_voxel_pack.py)
+voxel-pack/
 public/mc-preview/
 *.png
 *.ogg
