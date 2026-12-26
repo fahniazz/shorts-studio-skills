@@ -61,8 +61,10 @@ RAID_KEYS = ["entity/projectiles/arrow", "entity/bell/bell_body", "block/dark_oa
              "entity/banner/half_horizontal", "entity/banner/circle"]
 
 
-# textures that moved between game versions: key the engine uses -> older names, tried in order
-ALIASES = {"entity/banner/banner_base": ["entity/banner_base"], "entity/shield/shield_base_nopattern": ["entity/shield_base_nopattern"]}
+# textures that moved between game versions: key the engine uses -> other names, tried in order
+ALIASES = {"entity/banner/banner_base": ["entity/banner_base"], "entity/shield/shield_base_nopattern": ["entity/shield_base_nopattern"],
+           "entity/beacon/beacon_beam": ["entity/beacon_beam"], "entity/minecart/minecart": ["entity/minecart"],
+           "entity/phantom": ["entity/phantom/phantom"], "entity/phantom_eyes": ["entity/phantom/phantom_eyes"]}
 
 
 def find(textures: dict, k: str):

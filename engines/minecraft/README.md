@@ -118,8 +118,8 @@ The [`cartoon-3d-short`](../../skills/cartoon-3d-short) skill's Minecraft mode u
 
 Tested with 1.21.5 (a fresh extract) and 26.4 snapshots (the shorts on the channel). Block, mob and item names are
 checked against *your* manifest, so a set that names a block your version doesn't have fails validation and tells you
-which one. A few textures moved between versions; the stagers try the older names (`ALIASES` in
-`src/director/minecraft/compile.ts` and `scripts/mc_fx_textures.py`). Add a line there if you find another.
+which one. A few textures moved between versions; the stagers try the other names (`TEXTURE_ALIASES` in
+`src/minecraft/mobs/models.ts` and `ALIASES` in `scripts/mc_fx_textures.py`). Add a line there if you find another.
 
 ## Folder map
 

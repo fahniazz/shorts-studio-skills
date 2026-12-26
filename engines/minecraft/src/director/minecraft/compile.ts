@@ -4,7 +4,7 @@ import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import type { CompiledWorld, CBlock, CElement, CFace, CTexture, Dir } from "../../minecraft/types.ts";
 import { VoxelSet } from "../schema/index.ts";
-import { MOB_MODELS, mobTextureStack } from "../../minecraft/mobs/models.ts";
+import { MOB_MODELS, TEXTURE_ALIASES, mobTextureStack } from "../../minecraft/mobs/models.ts";
 import {
   expand, findState, parseBlockRef, resolvePaletteValue, shapeAt, loadMcConfig, loadPresets, manifestPath, type McManifest, type McConfig,
 } from "../validate/minecraft.ts";
@@ -173,11 +173,9 @@ export const compileSet = (setRaw: unknown, m: McManifest, cfg: McConfig = loadM
   const mtex = (m as unknown as { textures: Record<string, { file: string; w: number; h: number; anim?: { frames: number; frametime: number } }> }).textures;
   const textures: Record<string, CTexture> = {};
   const textureFiles: CompileResult["textureFiles"] = [];
-  // textures that moved between game versions (key the engine uses -> older names), tried in order
-  const ALIASES: Record<string, string[]> = { "entity/shield/shield_base_nopattern": ["entity/shield_base_nopattern"] };
   const slotFallback = [...slotKeys].map((k) => mtex[k]).find(Boolean);
   for (const t of [...texKeys].sort()) {
-    let src = mtex[t] ?? (ALIASES[t] ?? []).map((a) => mtex[a]).find(Boolean);
+    let src = mtex[t] ?? (TEXTURE_ALIASES[t] ?? []).map((a) => mtex[a]).find(Boolean);
     // a hand item this game version lacks (slots are only drawn when an act holds them): stand in another slot's
     // texture so the slot order stays the same
     if (!src && slotKeys.has(t) && slotFallback) { console.warn(`texture ${t} is not in this game version; that hand item will look wrong`); src = slotFallback; }
