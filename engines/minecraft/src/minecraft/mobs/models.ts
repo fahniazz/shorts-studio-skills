@@ -376,9 +376,23 @@ export const modelFor = (mob: string, texture: string): MobModel | null =>
   mob === "player" && texture.startsWith("entity/player/slim/") ? PLAYER_SLIM : (MOB_MODELS[mob] ?? null);
 export const BUILT_MOBS = Object.keys(MOB_MODELS);
 
-/** the textures a placement draws with, bottom first: [variant or default, ...overlays] as full manifest keys */
+/** textures that moved between game versions: the key the engine uses -> its names in other versions, tried in order */
+export const TEXTURE_ALIASES: Record<string, string[]> = {
+  "entity/cow/cow_temperate": ["entity/cow/temperate_cow"],
+  "entity/pig/pig_temperate": ["entity/pig/temperate_pig"],
+  "entity/chicken/chicken_temperate": ["entity/chicken/temperate_chicken"],
+  "entity/chicken/chicken_warm": ["entity/chicken/warm_chicken"],
+  "entity/witch/witch": ["entity/witch"],
+  "entity/phantom": ["entity/phantom/phantom"],
+  "entity/phantom_eyes": ["entity/phantom/phantom_eyes"],
+  "entity/banner/banner_base": ["entity/banner_base"],
+  "entity/shield/shield_base_nopattern": ["entity/shield_base_nopattern"],
+};
+const engineKey = (t: string) => Object.keys(TEXTURE_ALIASES).find((k) => TEXTURE_ALIASES[k].includes(t)) ?? t;
+
+/** the textures a placement draws with, bottom first: [variant or default, ...overlays] as full engine keys */
 export const mobTextureStack = (mob: string, variant: string | undefined, overlays: string[] | undefined, known: string[]): string[] => {
-  const full = (t: string) => known.find((k) => k === t || k.endsWith(`/${t}`)) ?? t;
+  const full = (t: string) => engineKey(known.find((k) => k === t || k.endsWith(`/${t}`)) ?? t);
   const m = MOB_MODELS[mob];
   const base = variant ? full(variant) : (m?.defaultTexture ?? known[0]);
   return [base, ...(overlays ?? []).map(full)];
